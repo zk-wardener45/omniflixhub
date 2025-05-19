@@ -16751,8 +16751,7 @@ paths:
                         }
       tags:
         - gRPC Gateway API
-  /omniflix/globalfee/v1beta1/params:
-    get:
+  
       operationId: Params_SFOK4
       responses:
         '200':
@@ -17011,7 +17010,7 @@ paths:
                         }
       tags:
         - gRPC Gateway API
-  /cosmos/distribution/v1beta1/community_pool:
+/cosmos/distribution/v1beta1/community_pool:
     get:
       summary: CommunityPool queries the community pool coins.
       operationId: CommunityPool_IGM48
@@ -92605,55 +92604,6 @@ definitions:
 
               field's configuration is global (not module specific).
     description: QueryConfigRequest is the Query/Config response type.
-  OmniFlix.globalfee.v1beta1.Params:
-    type: object
-    properties:
-      minimum_gas_prices:
-        type: array
-        items:
-          type: object
-          properties:
-            denom:
-              type: string
-            amount:
-              type: string
-          description: |-
-            DecCoin defines a token with a denomination and a decimal amount.
-
-            NOTE: The amount field is an Dec which implements the custom method
-            signatures required by gogoproto.
-        title: >-
-          minimum_gas_prices stores the minimum gas price(s) for all TX on the
-          chain.
-
-          When multiple coins are defined then they are accepted alternatively.
-
-          The list must be sorted by denoms asc. No duplicate denoms or zero
-          amount
-
-          values allowed. For more information see
-
-          https://docs.cosmos.network/main/modules/auth#concepts
-      bypass_min_fee_msg_types:
-        type: array
-        items:
-          type: string
-        description: |-
-          bypass_min_fee_msg_types defines a list of message type urls
-          that are free of fee charge.
-      max_total_bypass_min_fee_msg_gas_usage:
-        type: string
-        format: uint64
-        description: >-
-          max_total_bypass_min_fee_msg_gas_usage defines the total maximum gas
-          usage
-
-          allowed for a transaction containing only messages of types in
-          bypass_min_fee_msg_types
-
-          to bypass fee charge.
-    description: Params defines the set of module parameters.
-  OmniFlix.globalfee.v1beta1.QueryParamsResponse:
     type: object
     properties:
       params:
